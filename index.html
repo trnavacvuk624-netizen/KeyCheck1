@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do you need to buy Windows?</title>
+<meta name="claude:search" content="A guide to getting a genuine Windows 11 licence for the least money. Pick your situation to see whether you need to pay, compare list prices, and fix common activation problems.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3fb;--card:#fff;--ink:#14233b;--mute:#52627d;--accent:#1d55d6;--on:#fff;--line:#c5d3ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a2d;--card:#18263f;--ink:#e8eefb;--mute:#a5b4cf;--accent:#8fb2ff;--on:#0f1a2d;--line:#32456a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a2d;--card:#18263f;--ink:#e8eefb;--mute:#a5b4cf;--accent:#8fb2ff;--on:#0f1a2d;--line:#32456a}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:2rem 1.2rem 3rem}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.02;margin:0 0 .8rem}
+h2{margin:2.5rem 0 .6rem}
+p{margin:.4rem 0}
+.mute{color:var(--mute);font-size:.92rem}
+a{color:var(--accent)}
+.choices{display:grid;gap:.5rem;margin:1.2rem 0}
+button{font:inherit;text-align:left;padding:.8rem 1rem;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#answer{border-left:6px solid var(--accent);background:var(--card);padding:1rem 1.2rem}
+#answer strong{display:block;font-size:1.5rem}
+table{width:100%;border-collapse:collapse}
+td{padding:.7rem 0;border-bottom:1px solid var(--line)}
+td+td{text-align:right;font-weight:700}
+details{border-bottom:1px solid var(--line);padding:.7rem 0}
+summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Do you even need to buy Windows?</h1>
+<p>Sometimes the best deal is $0. Pick what matches you.</p>
+<div class="choices">
+<button aria-pressed="false" data-t="Probably $0" data-d="Most laptops and desktops sold with Windows already include a licence. Connect to the internet and check Settings &gt; System &gt; Activation.">My PC came with Windows</button>
+<button aria-pressed="false" data-t="Probably $0" data-d="If this PC was activated before, install the same edition (Home or Pro) and choose “I don’t have a product key”. It should activate once you’re online.">I’m reinstalling on the same PC</button>
+<button aria-pressed="false" data-t="Check with your school first" data-d="Some schools give students free Windows licences. Ask the IT office before buying.">I’m a student</button>
+<button aria-pressed="false" data-t="Buy from Microsoft, or wait" data-d="A new custom PC needs its own licence. You can install Windows and use it for a while without a key, with a watermark and locked personalisation settings, but that isn’t a licence.">I built my own PC</button>
+</div>
+<div id="answer" aria-live="polite">Your answer shows up here.</div>
+
+<h2>List prices</h2>
+<table>
+<tr><td>Windows 11 Home</td><td>$139</td></tr>
+<tr><td>Windows 11 Pro</td><td>$199</td></tr>
+<tr><td>Upgrade Home to Pro</td><td>$99</td></tr>
+</table>
+<p class="mute">US prices, checked December 2026 from published sources. Your country’s price may differ, so confirm it in the Microsoft Store.</p>
+<p><a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener">Download Windows 11 from Microsoft</a></p>
+<p class="mute">Be careful with $10 “lifetime” keys, even on well-known news sites. They can stop working, and may not be a valid licence.</p>
+
+<h2>Activation problems</h2>
+<details><summary>It stopped activating after I changed parts</summary><p>A new motherboard often counts as a new PC. Sign in with the Microsoft account linked to the licence, then run the Activation troubleshooter under Settings &gt; System &gt; Activation.</p></details>
+<details><summary>My key says it’s invalid</summary><p>Check that the edition matches: a Home key won’t activate Pro. If it still fails, ask the seller for a refund or contact Microsoft Support.</p></details>
+<details><summary>It says it can’t reach the activation server</summary><p>Check your internet connection and the PC’s date and time, restart, and try again later.</p></details>
+</main>
+<script>
+const b=document.querySelectorAll('.choices button'),a=document.getElementById('answer');
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));a.innerHTML='<strong>'+x.dataset.t+'</strong><p>'+x.dataset.d+'</p>'});
+</script>
+</body>
+</html>
